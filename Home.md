@@ -25,3 +25,5 @@ It handles the automated creation, renewal and use of Let's Encrypt certificates
 
 [Basic (two containers).](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage)
 
+[Advanced (three containers).](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage)
+

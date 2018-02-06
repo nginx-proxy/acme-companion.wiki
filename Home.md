@@ -32,3 +32,7 @@ It handles the automated creation, renewal and use of Let's Encrypt certificates
 [Let's Encrypt / ACME](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME)
 
 [Persistent data](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Persistent-data)
+
+#### Troubleshooting:
+
+[Invalid / failing authorizations](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Invalid-authorizations)

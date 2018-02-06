@@ -77,3 +77,5 @@ $ docker run --detach \
     --env "LETSENCRYPT_EMAIL=mail@yourdomain.tld" \
     nginx
 ```
+
+If you are experiencing issues with this setup, fall back to the [basic setup](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage). The advanced setup is not meant to be obligatory. 

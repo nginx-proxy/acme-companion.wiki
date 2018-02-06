@@ -75,4 +75,4 @@ $ docker run --detach \
     grafana/grafana
 ```
 
-Repeat Step 3 for any other container you want to proxy.
+Repeat [Step 3](#step-3---proxyed-containers) for any other container you want to proxy.

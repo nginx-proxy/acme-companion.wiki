@@ -57,8 +57,8 @@ No matter the type of volume you choose, if you set them on the nginx-proxy or n
 
 If you want to restrain the **nginx** and **docker-gen** processes to read only access on the certificates, you'll have to use different volume flags depending on the container.
 
-Example with anonymous volumes:
+Example with named volumes:
 
-`-v /etc/nginx/certs:ro` on the **nginx-proxy** or **nginx** + **docker-gen** container(s).
+`-v certs:/etc/nginx/certs:ro` on the **nginx-proxy** or **nginx** + **docker-gen** container(s).
 
-`-v /etc/nginx/certs:rw` on the **letsencrypt-nginx-proxy-companion** container.
+`-v certs:/etc/nginx/certs:rw` on the **letsencrypt-nginx-proxy-companion** container.

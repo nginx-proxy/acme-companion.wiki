@@ -1,8 +1,33 @@
-### This feature is only present on the `dev` branch / image.
+## Standalone certificates
+
+**This feature is only present on the `dev` branch / image.**
 
 **It's still considered experimental and subject to change.**
 
-You can generate certificate that are not tied to containers environment variable by [mouting](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Persistent-data#host-volumes) a user configuration file inside the container at `/app/letsencrypt_user_data`. The user configuration file is a collection of bash variables and array, and follows the syntax of the `/app/letsencrypt_service_data` file that get created by **docker-gen**.
+You can generate certificate that are not tied to containers environment variable by mounting a user configuration file inside the container at `/app/letsencrypt_user_data`. This feature also require sharing the `/etc/nginx/conf.d` folder between the **nginx-proxy** and **letsencrypt-nginx-proxy-companion** container (and the **docker-gen** container if you are running a [three container setup](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage)):
+
+```bash
+$ docker run --detach \
+    --name nginx-proxy \
+    --publish 80:80 \
+    --publish 443:443 \
+    --volume /etc/nginx/certs \
+    --volume /etc/nginx/vhost.d \
+    --volume /etc/nginx/conf.d \
+    --volume /usr/share/nginx/html \
+    --volume /var/run/docker.sock:/tmp/docker.sock:ro \
+    jwilder/nginx-proxy
+```
+```bash
+$ docker run --detach \
+    --name nginx-proxy-letsencrypt \
+    --volumes-from nginx-proxy \
+    --volume /var/run/docker.sock:/var/run/docker.sock:ro \
+    --volume /path/to/your/config_file:/app/letsencrypt_user_data:ro \
+    jrcs/letsencrypt-nginx-proxy-companion
+```
+
+The user configuration file is a collection of bash variables and array, and follows the syntax of the `/app/letsencrypt_service_data` file that get created by **docker-gen**.
 
 ### Required configuration parameters:
 
@@ -38,7 +63,7 @@ Those are all single bash variables.
 
 `LETSENCRYPT_uniqueidentifier_TEST` : if set to true, the corresponding certificate will be a test certificates: it won't have the 5 certs/week/domain limits and will be signed by an untrusted intermediate (ie it won't be trusted by browsers).
 
-`LETSENCRYPT_uniqueidentifier_ACCOUNT_ALIAS` : see the [ACME account keys doc](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME#disable-account-keys-re-utilization)
+`LETSENCRYPT_uniqueidentifier_ACCOUNT_ALIAS` : see the [ACME account keys documentation](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME#disable-account-keys-re-utilization).
 
 ### Proxying to something else than a Docker container
 

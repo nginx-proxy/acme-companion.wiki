@@ -65,6 +65,12 @@ Those are all single bash variables.
 
 `LETSENCRYPT_uniqueidentifier_ACCOUNT_ALIAS` : see the [ACME account keys documentation](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME#disable-account-keys-re-utilization).
 
+### Picking up changes to letsencrypt_user_data
+
+The container does not actively watch the `/app/letsencrypt_user_data` file for changes.
+
+Changes will either be picked up every hour when the service loop execute again, or by using `docker exec your-le-container-name-or-id /app/signal_le_service` to manually trigger the service loop execution. 
+
 ### Proxying to something else than a Docker container
 
 Please see the [**nginx-proxy** documentation](https://github.com/jwilder/nginx-proxy#proxy-wide).

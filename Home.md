@@ -2,12 +2,12 @@
 
 ***
 
-**letsencrypt-nginx-proxy-companion** is a lightweight companion container for **nginx-proxy**.
+**letsencrypt-nginx-proxy-companion** is a lightweight companion container for [**nginx-proxy**](https://github.com/jwilder/nginx-proxy).
 
 It handles the automated creation, renewal and use of Let's Encrypt certificates for proxyed Docker containers.
 
 ### Features:
-* Automated creation/renewal of Let's Encrypt (or other ACME CAs) certificates using simp_le.
+* Automated creation/renewal of Let's Encrypt (or other ACME CAs) certificates using [**simp_le**](https://github.com/zenhack/simp_le).
 * Let's Encrypt / ACME domain validation through `http-01` challenge only.
 * Automated update and reload of nginx config on certificate creation/renewal.
 * Support creation of Multi-Domain (SAN) Certificates.
@@ -34,7 +34,11 @@ It handles the automated creation, renewal and use of Let's Encrypt certificates
 
 [Let's Encrypt / ACME](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME)
 
+[Container configuration](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Container-configuration)
+
 [Persistent data](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Persistent-data)
+
+[Standlone certificates](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Standalone-certificates-(beta)) **(Beta)**
 
 #### Troubleshooting:
 

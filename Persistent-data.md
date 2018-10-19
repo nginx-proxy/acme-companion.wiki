@@ -53,7 +53,7 @@ Alternatively, you might want to store the certificates on a local folder rather
 
 No matter the type of volume you choose, if you set them on the nginx-proxy or nginx container and use `--volumes_from` on the others containers, they will automatically be mounted inside the container to the path your first defined.
 
-### Restraining write permission
+### Restraining other containers write permission
 
 If you want to restrain the **nginx** and **docker-gen** processes to read only access on the certificates, you'll have to use different volume flags depending on the container.
 
@@ -62,3 +62,39 @@ Example with named volumes:
 `-v certs:/etc/nginx/certs:ro` on the **nginx-proxy** or **nginx** + **docker-gen** container(s).
 
 `-v certs:/etc/nginx/certs:rw` on the **letsencrypt-nginx-proxy-companion** container.
+
+## Ownership & permissions of private keys and ACME account keys
+
+**This section describe not yet merged behavior and configuration options.**
+
+By default, the **letsencrypt-nginx-proxy-companion** container will enforce the following ownership and permissions scheme on the files it creates and manage:
+
+```
+[drwxr-xr-x]  /etc/nginx/certs
+├── [drwxr-xr-x root root]  accounts
+│   └── [drwxr-xr-x root root]  acme-v01.api.letsencrypt.org
+│       └── [drwxr-xr-x root root]  directory
+│           └── [-rw------- root root]  default.json
+├── [-rw-r--r-- root root]  dhparam.pem
+├── [-rw-r--r-- root root]  default.crt
+├── [-rw------- root root]  default.key
+├── [drwxr-xr-x root root]  domain.tld
+│   ├── [lrwxrwxrwx root root]  account_key.json -> ../accounts/acme-v01.api.letsencrypt.org/directory/default.json
+│   ├── [-rw-r--r-- root root]  cert.pem
+│   ├── [-rw-r--r-- root root]  chain.pem
+│   ├── [-rw-r--r-- root root]  fullchain.pem
+│   └── [-rw------- root root]  key.pem
+├── [lrwxrwxrwx root root]  domain.tld.chain.pem -> ./domain.tld/chain.pem
+├── [lrwxrwxrwx root root]  domain.tld.crt -> ./domain.tld/fullchain.pem
+├── [lrwxrwxrwx root root]  domain.tld.dhparam.pem -> ./dhparam.pem
+└── [lrwxrwxrwx root root]  domain.tld.key -> ./domain.tld/key.pem
+```
+
+The most sensitive files, private keys and ACME account keys, are root readable only.
+
+This behavior can be customized using the following environment variable on the **letsencrypt-nginx-proxy-companion** container:
+
+* `FILES_UID` - Set the user owning the files and folders managed by the container. The variable can be either a user name if this user exists inside the container or a user numeric ID. Default to `root` (user ID `0`).
+* `FILES_GID` - Set the group owning the files and folders managed by the container. The variable can be either a group name if this group exists inside the container or a group numeric ID. Default to the same value as `FILES_UID`.
+* `FILES_PERMS` - Set the permissions of the private keys and ACME account keys. The variable must be a valid octal permission setting and defaults to `600`.
+* `FOLDERS_PERMS` - Set the permissions of the folders managed by the container. The variable must be a valid octal permission setting and defaults to `755`.

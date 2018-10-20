@@ -6,7 +6,7 @@ Common causes of of failing authorizations:
 
 #### port `80` or `443` on your host are closed / filtered from the outside, possibly because of a misconfigured firewall.
 
-Check your host `80` and `443` ports from the outside with `nmap` or a similar tool. 
+Check your host `80` and `443` ports **from the outside** (as in from a host having a different public IP) with `nmap` or a similar tool. 
 
 #### your domain name does not resolve to your host IPv4 and/or IPv6.
 
@@ -48,7 +48,7 @@ Review [basic usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-comp
 
 #### you forgot to set both `VIRTUAL_HOST` and `LETSENCRYPT_HOST` on the proxyed container.
 
-Both are required.
+Both are required. Every domain on `LETSENCRYPT_HOST`**must** be on `VIRTUAL_HOST`too.
 
 #### you are using an outdated version of either **letsencrypt-nginx-proxy-companion** or the nginx.tmpl file (if running a 3 containers setup)
 

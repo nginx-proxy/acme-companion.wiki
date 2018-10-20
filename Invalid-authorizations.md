@@ -36,7 +36,7 @@ you@localcomputer$ curl -6 http://your.domain.tld
 </html>
 ```
 
-If you are unsure of your host/hosts's docker IPv6 connectivity, drop the AAAA record from your domain name.
+If you are unsure of your host/hosts's docker IPv6 connectivity, drop the AAAA record from your domain name and wait for the modification to propagate.
 
 #### your domain name DNS provider answers incorrectly to CAA record requests.
 

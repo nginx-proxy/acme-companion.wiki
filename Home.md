@@ -38,7 +38,7 @@ It handles the automated creation, renewal and use of Let's Encrypt certificates
 
 [Persistent data](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Persistent-data)
 
-[Standlone certificates](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Standalone-certificates-(beta)) **(Beta)**
+[Standalone certificates](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Standalone-certificates-(beta)) **(Beta)**
 
 #### Troubleshooting:
 

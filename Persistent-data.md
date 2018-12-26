@@ -63,9 +63,7 @@ Example with named volumes:
 
 `-v certs:/etc/nginx/certs:rw` on the **letsencrypt-nginx-proxy-companion** container.
 
-## Ownership & permissions of private keys and ACME account keys
-
-### **This section describe not yet merged behavior and configuration options.**
+## Ownership & permissions of private and ACME account keys
 
 By default, the **letsencrypt-nginx-proxy-companion** container will enforce the following ownership and permissions scheme on the files it creates and manage:
 

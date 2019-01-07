@@ -16,7 +16,7 @@ Check that your domain name A (and AAAA, if present) records points to the corre
 
 Create a test nginx container on your host and try to reach it over both IPv4 and IPv6.
 
-```
+```bash
 you@remotedockerhost$ docker run -d -p 80:80 nginx:alpine
 
 you@localcomputer$ curl http://your.domain.tld
@@ -45,6 +45,8 @@ Read https://letsencrypt.org/docs/caa/ and test with https://unboundtest.com/
 #### the **nginx-proxy**/**nginx**/**docker-gen**/**letsencrypt-nginx-proxy-companion** containers where misconfigured.
 
 Review [basic usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage) or [advanced usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage), plus the [nginx-proxy documentation](https://github.com/jwilder/nginx-proxy).
+
+Pay special attention to the fact that the volumes **MUST** be shared between the different containers.
 
 #### you forgot to set both `VIRTUAL_HOST` and `LETSENCRYPT_HOST` on the proxyed container.
 

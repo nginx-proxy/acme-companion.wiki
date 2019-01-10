@@ -6,7 +6,7 @@
 
 It handles the automated creation, renewal and use of Let's Encrypt certificates for proxyed Docker containers.
 
-Please note that [letsencrypt-nginx-proxy-companion does not work with ACME v2 endpoints yet](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/issues/319).
+Please note that [letsencrypt-nginx-proxy-companion does not work with ACME v2 endpoints yet](../../issues/319).
 
 ### Features:
 * Automated creation/renewal of Let's Encrypt (or other ACME CAs) certificates using [**simp_le**](https://github.com/zenhack/simp_le).
@@ -26,26 +26,26 @@ Please note that [letsencrypt-nginx-proxy-companion does not work with ACME v2 e
 
 #### Usage:
 
-[Basic (two containers).](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage)
+[Basic (two containers).](../Basic-usage)
 
-[Advanced (three containers).](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage)
+[Advanced (three containers).](../Advanced-usage)
 
-[Getting containers IDs](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Getting-containers-IDs)
+[Getting containers IDs](../Getting-containers-IDs)
 
-[with Docker Compose](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Docker-Compose)
+[with Docker Compose](../Docker-Compose)
 
-[Container utilities](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Container-utilities)
+[Container utilities](../Container-utilities)
 
 #### Additional configuration:
 
-[Let's Encrypt / ACME](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME)
+[Let's Encrypt / ACME](../Let's-Encrypt-and-ACME)
 
-[Container configuration](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Container-configuration)
+[Container configuration](../Container-configuration)
 
-[Persistent data](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Persistent-data)
+[Persistent data](../Persistent-data)
 
-[Standalone certificates](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Standalone-certificates-(beta)) **(Beta)**
+[Standalone certificates](../Standalone-certificates-(beta)) **(Beta)**
 
 #### Troubleshooting:
 
-[Invalid / failing authorizations](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Invalid-authorizations)
+[Invalid / failing authorizations](../Invalid-authorizations)

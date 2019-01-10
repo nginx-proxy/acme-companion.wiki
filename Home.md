@@ -23,29 +23,3 @@ Please note that [letsencrypt-nginx-proxy-companion does not work with ACME v2 e
 * The (sub)domains you want to issue certificates for must correctly resolve to the host.
 * Your DNS provider must [answers correctly to CAA record requests](https://letsencrypt.org/docs/caa/).
 * If your (sub)domains have AAAA records set, the host must be publicly reachable over IPv6 on port `80` and `443`.
-
-#### Usage:
-
-[Basic (two containers).](../Basic-usage)
-
-[Advanced (three containers).](../Advanced-usage)
-
-[Getting containers IDs](../Getting-containers-IDs)
-
-[with Docker Compose](../Docker-Compose)
-
-[Container utilities](../Container-utilities)
-
-#### Additional configuration:
-
-[Let's Encrypt / ACME](../Let's-Encrypt-and-ACME)
-
-[Container configuration](../Container-configuration)
-
-[Persistent data](../Persistent-data)
-
-[Standalone certificates](../Standalone-certificates-(beta)) **(Beta)**
-
-#### Troubleshooting:
-
-[Invalid / failing authorizations](../Invalid-authorizations)

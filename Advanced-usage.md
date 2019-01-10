@@ -4,7 +4,7 @@
 
 **NOTE**: The first time this container is launched in a three container setup, it will generates a new 2048 bits Diffie-Hellman parameters file. This process can take up to several minutes to complete on lower end hosts, and certificates creation won't start before that (be patient).
 
-Please read and try [basic usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage) before using the three containers setup. In addition to the steps described there, running **nginx-proxy** as two separate containers with **letsencrypt-nginx-proxy-companion** requires the following:
+Please read and try [basic usage](../Basic-usage) before using the three containers setup. In addition to the steps described there, running **nginx-proxy** as two separate containers with **letsencrypt-nginx-proxy-companion** requires the following:
 
 1) Download and mount the template file [nginx.tmpl](https://github.com/jwilder/nginx-proxy/blob/master/nginx.tmpl) into the **docker-gen** container. You can get the nginx.tmpl file with a command like:
 
@@ -67,7 +67,7 @@ $ docker run --detach \
 
 ### Step 4 - proxyed container(s)
 
-* Once the three containers are up, start any containers to be proxied as described in [basic usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage).
+* Once the three containers are up, start any containers to be proxied as described in [basic usage](../Basic-usage).
 
 ```shell
 $ docker run --detach \
@@ -78,4 +78,4 @@ $ docker run --detach \
     nginx
 ```
 
-If you are experiencing issues with this setup, fall back to the [basic setup](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage). The advanced setup is not meant to be obligatory. 
+If you are experiencing issues with this setup, fall back to the [basic setup](../Basic-usage). The advanced setup is not meant to be obligatory. 

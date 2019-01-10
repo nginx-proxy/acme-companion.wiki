@@ -1,12 +1,12 @@
 ## Troubleshooting failing authorizations
 
-The first two things to do in case of failing authorization are to run the **letsencrypt-nginx-proxy-companion** container with the environment variable `DEBUG=true` to enable the more detailed error messages, and to [request test certificates](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME#test-certificates) while troubleshooting the issue.
+The first two things to do in case of failing authorization are to run the **letsencrypt-nginx-proxy-companion** container with the environment variable `DEBUG=true` to enable the more detailed error messages, and to [request test certificates](../Let's-Encrypt-and-ACME#test-certificates) while troubleshooting the issue.
 
 Common causes of of failing authorizations:
 
 #### port `80` or `443` on your host are closed / filtered from the outside, possibly because of a misconfigured firewall.
 
-Check your host `80` and `443` ports **from the outside** (as in from a host having a different public IP) with `nmap` or a similar tool. 
+Check your host `80` and `443` ports **from the outside** (as in from a host having a different public IP) with `nmap` or a similar tool.
 
 #### your domain name does not resolve to your host IPv4 and/or IPv6.
 
@@ -44,7 +44,7 @@ Read https://letsencrypt.org/docs/caa/ and test with https://unboundtest.com/
 
 #### the **nginx-proxy**/**nginx**/**docker-gen**/**letsencrypt-nginx-proxy-companion** containers where misconfigured.
 
-Review [basic usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage) or [advanced usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage), plus the [nginx-proxy documentation](https://github.com/jwilder/nginx-proxy).
+Review [basic usage](../Basic-usage) or [advanced usage](../Advanced-usage), plus the [nginx-proxy documentation](https://github.com/jwilder/nginx-proxy).
 
 Pay special attention to the fact that the volumes **MUST** be shared between the different containers.
 
@@ -71,4 +71,4 @@ you@localcomputer$ curl -6 http://yourdomain.tld/.well-known/acme-challenge/hell
 Hello world!
 ```
 
-If you have issues with the [advanced setup](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage), fallback to the [basic setup](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage). The advanced setup is not meant to be obligatory.
+If you have issues with the [advanced setup](../Advanced-usage), fallback to the [basic setup](../Basic-usage). The advanced setup is not meant to be obligatory.

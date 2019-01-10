@@ -32,6 +32,8 @@ Please note that [letsencrypt-nginx-proxy-companion does not work with ACME v2 e
 
 [with Docker Compose](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Docker-Compose)
 
+[Container utilities](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Container-utilities)
+
 #### Additional configuration:
 
 [Let's Encrypt / ACME](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME)

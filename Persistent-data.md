@@ -23,7 +23,7 @@ local               f260f71fefadcdfc311d285d69151f2312915174d3fb1fab89949ec5ec87
 local               f2cd94ca48904dc9cfc840ce4b265a04831c580d525253d7a0e5aac4d1dca340
 ```
 
-### Named volumes
+### Named volumes (recommended)
 
 Using **named volumes** instead make managing volumes easier:
 

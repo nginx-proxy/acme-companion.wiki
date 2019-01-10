@@ -30,6 +30,8 @@ Please note that [letsencrypt-nginx-proxy-companion does not work with ACME v2 e
 
 [Advanced (three containers).](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage)
 
+[Getting containers IDs](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Getting-containers-IDs)
+
 [with Docker Compose](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Docker-Compose)
 
 [Container utilities](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Container-utilities)

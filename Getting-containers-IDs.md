@@ -1,3 +1,5 @@
+## Getting nginx-proxy/nginx/docker-gen containers IDs
+
 For **letsencrypt-nginx-proxy-companion** to work properly, it needs to know the ID of the **nginx**/**nginx-proxy** container (in both [two](../Basic-usage) and [three](../Advanced-usage) containers setups), plus the ID of the **docker-gen** container in a [three container setup](../Advanced-usage).
 
 There are three methods to inform the **letsencrypt-nginx-proxy-companion** container of the **nginx**/**nginx-proxy** container ID:

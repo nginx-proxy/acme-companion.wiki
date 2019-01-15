@@ -4,9 +4,9 @@ As stated by its repository, [Docker Compose](https://github.com/docker/compose)
 
 ### Before your start
 
-Be sure to be familiar with both the [basic](../Basic-usage) and [avanced](../Advanced-usage) non compose setups, and Docker Compose usage.
+Be sure to be familiar with both the [basic](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage) and [avanced](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage) non compose setups, and Docker Compose usage.
 
-Please read [getting container IDs](../Getting-containers-IDs) and be aware that the `--volumes-from method` is **only** available on compose file version 2.
+Please read [getting container IDs](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Getting-containers-IDs) and be aware that the `--volumes-from method` is **only** available on compose file version 2.
 
 The following examples are minimal, clean starting points using compose file version 2. Again they are not intended as a definitive reference.
 

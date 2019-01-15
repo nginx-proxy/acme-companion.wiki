@@ -15,11 +15,11 @@ $ docker run --detach \
     --env "ACME_CA_URI=https://acme-staging.api.letsencrypt.org/directory" \
     jrcs/letsencrypt-nginx-proxy-companion
 ```
-You can also create test certificates per container (see [Test certificates](../Let's-Encrypt-and-ACME#test-certificates))
+You can also create test certificates per container (see [Test certificates](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME#test-certificates))
 
 * `DEBUG` - Set it to `true` to enable debugging output one the container logs, which could help you troubleshoot configuration issues.
 
-* `REUSE_ACCOUNT_KEYS` - Set it to `false` to disable the account keys reutilization (see [ACME account keys](../Let's-Encrypt-and-ACME#acme-account-keys)).
+* `REUSE_ACCOUNT_KEYS` - Set it to `false` to disable the account keys reutilization (see [ACME account keys](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME#acme-account-keys)).
 
 * `REUSE_PRIVATE_KEYS` - Set it to `true` to make `simp_le` reuse previously generated private key for each certificate instead of creating a new one on certificate renewal. Recommended if you intend to use [HPKP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Public_Key_Pinning) (please not however that HPKP has been deprecated by Google's Chrome and that its use is therefore not recommended).
 

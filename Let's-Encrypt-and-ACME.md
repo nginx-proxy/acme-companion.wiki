@@ -10,7 +10,7 @@ Specify multiple hosts with a comma delimiter to create multi-domain ([SAN](http
 
 The following environment variables are optional and parametrize the way the Let's Encrypt client works.
 
-### per proxyed container
+### per proxied container
 
 #### Automatic certificate renewal
 Every hour (3600 seconds) the certificates are checked and per default every certificate that will expire in the next [30 days](https://github.com/zenhack/simp_le/blob/a8a8013c097910f8f3cce046f1077b41b745673b/simp_le.py#L73) (90 days / 3) is renewed.
@@ -27,7 +27,7 @@ The `LETSENCRYPT_KEYSIZE` environment variable determines the size of the reques
 
 #### Test certificates
 
-The `LETSENCRYPT_TEST` environment variable, when set to `true` on a proxyed application container, will create a test certificates that don't have the [5 certs/week/domain limits](https://letsencrypt.org/docs/rate-limits/) and are signed by an untrusted intermediate (they won't be trusted by browsers).
+The `LETSENCRYPT_TEST` environment variable, when set to `true` on a proxied application container, will create a test certificates that don't have the [5 certs/week/domain limits](https://letsencrypt.org/docs/rate-limits/) and are signed by an untrusted intermediate (they won't be trusted by browsers).
 
 If you want to do this globally for all containers, set `ACME_CA_URI` as described in [Container configuration](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Container-configuration).
 
@@ -59,7 +59,7 @@ For instance, when using the default Let's Encrypt ACME v2 production endpoint, 
 
 #### Multiple account per endpoint
 
-If required, you can use multiple accounts for the same ACME v2 API endpoint by using the `LETSENCRYPT_ACCOUNT_ALIAS` environment variable on your proxyed container(s). This instruct the **letsencrypt-nginx-proxy-companion** container to look for an account key and an account registration named after the provided alias instead of `default_key.json` and `default_reg.json`. For example, `LETSENCRYPT_ACCOUNT_ALIAS=client1` will use the key named `client1_key.json` and the registration named `client1_reg.json` in the corresponding ACME API endpoint folder for this proxyed container (or will create them if they do not exist yet).
+If required, you can use multiple accounts for the same ACME v2 API endpoint by using the `LETSENCRYPT_ACCOUNT_ALIAS` environment variable on your proxied container(s). This instruct the **letsencrypt-nginx-proxy-companion** container to look for an account key and an account registration named after the provided alias instead of `default_key.json` and `default_reg.json`. For example, `LETSENCRYPT_ACCOUNT_ALIAS=client1` will use the key named `client1_key.json` and the registration named `client1_reg.json` in the corresponding ACME API endpoint folder for this proxied container (or will create them if they do not exist yet).
 
 Please see the *One Account or Many?* paragraph on [Let's Encrypt Integration Guide](https://letsencrypt.org/docs/integration-guide/) for additional information.
 

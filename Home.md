@@ -4,7 +4,7 @@
 
 **letsencrypt-nginx-proxy-companion** is a lightweight companion container for [**nginx-proxy**](https://github.com/jwilder/nginx-proxy).
 
-It handles the automated creation, renewal and use of Let's Encrypt certificates for proxyed Docker containers.
+It handles the automated creation, renewal and use of Let's Encrypt certificates for proxied Docker containers.
 
 Please note that **letsencrypt-nginx-proxy-companion** no longer supports ACME v1 endpoints. The last tagged version that supports ACME v1 is [v1.11](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/releases/tag/v1.11.2).
 

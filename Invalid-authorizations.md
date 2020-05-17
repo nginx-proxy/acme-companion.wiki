@@ -48,7 +48,7 @@ Review [basic usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-comp
 
 Pay special attention to the fact that the volumes **MUST** be shared between the different containers.
 
-#### you forgot to set both `VIRTUAL_HOST` and `LETSENCRYPT_HOST` on the proxyed container.
+#### you forgot to set both `VIRTUAL_HOST` and `LETSENCRYPT_HOST` on the proxied container.
 
 Both are required. Every domain on `LETSENCRYPT_HOST`**must** be on `VIRTUAL_HOST`too.
 

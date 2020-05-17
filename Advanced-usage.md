@@ -65,13 +65,13 @@ $ docker run --detach \
     jrcs/letsencrypt-nginx-proxy-companion
 ```
 
-### Step 4 - proxyed container(s)
+### Step 4 - proxied container(s)
 
 * Once the three containers are up, start any containers to be proxied as described in [basic usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage).
 
 ```shell
 $ docker run --detach \
-    --name your-proxyed-app
+    --name your-proxied-app
     --env "VIRTUAL_HOST=subdomain.yourdomain.tld" \
     --env "LETSENCRYPT_HOST=subdomain.yourdomain.tld" \
     --env "LETSENCRYPT_EMAIL=mail@yourdomain.tld" \

@@ -18,7 +18,7 @@
 
 [Persistent data](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Persistent-data)
 
-[Standalone certificates](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Standalone-certificates-(beta)) **(Beta)**
+[Standalone certificates](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Standalone-certificates)
 
 #### Troubleshooting:
 

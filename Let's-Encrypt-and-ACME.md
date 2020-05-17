@@ -4,7 +4,7 @@
 
 **NOTE on IPv6**: If the domain or sub domain you want to issue certificate for has an AAAA record set, Let's Encrypt will favor challenge validation over IPv6. [There is an IPv6 to IPv4 fallback in place but Let's Encrypt can't guarantee it'll work in every possible case](https://github.com/letsencrypt/boulder/issues/2770#issuecomment-340489871), so bottom line is **if you are not sure of both your host and your host's Docker reachability over IPv6, do not advertise an AAAA record** or LE challenge validation might fail.
 
-As described on [basic usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage), the `LETSENCRYPT_HOST` environment variables needs to be declared in each to-be-proxied application containers for which you want to enable SSL and create certificate. It most likely needs to be the same as the `VIRTUAL_HOST` variable and must resolve to your host (which has to be publicly reachable).
+As described on [basic usage](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage), the `LETSENCRYPT_HOST` environment variables needs to be declared in each to-be-proxied application containers for which you want to enable SSL and create certificate. It most likely needs to be the same as the `VIRTUAL_HOST` variable and must resolve to your host (which has to be publicly reachable).
 
 Specify multiple hosts with a comma delimiter to create multi-domain ([SAN](https://www.digicert.com/subject-alternative-name.htm)) certificates (the first domain in the list will be the base domain).
 
@@ -29,7 +29,7 @@ The `LETSENCRYPT_KEYSIZE` environment variable determines the size of the reques
 
 The `LETSENCRYPT_TEST` environment variable, when set to `true` on a proxied application container, will create a test certificates that don't have the [5 certs/week/domain limits](https://letsencrypt.org/docs/rate-limits/) and are signed by an untrusted intermediate (they won't be trusted by browsers).
 
-If you want to do this globally for all containers, set `ACME_CA_URI` as described in [Container configuration](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Container-configuration).
+If you want to do this globally for all containers, set `ACME_CA_URI` as described in [Container configuration](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Container-configuration).
 
 #### Container restart on cert renewal
 

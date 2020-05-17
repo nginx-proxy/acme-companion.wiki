@@ -4,9 +4,9 @@ As stated by its repository, [Docker Compose](https://github.com/docker/compose)
 
 ### Before your start
 
-Be sure to be familiar with both the [basic](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage) and [avanced](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage) non compose setups, and Docker Compose usage.
+Be sure to be familiar with both the [basic](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage) and [avanced](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage) non compose setups, and Docker Compose usage.
 
-Please read [getting container IDs](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Getting-containers-IDs) and be aware that the `--volumes-from method` is **only** available on compose file version 2.
+Please read [getting container IDs](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Getting-containers-IDs) and be aware that the `--volumes-from method` is **only** available on compose file version 2.
 
 The following examples are minimal, clean starting points using compose file version 2. Again they are not intended as a definitive reference.
 
@@ -51,7 +51,7 @@ volumes:
   certs:
 ```
 
-**Note:** **nginx-proxy** Dockerfile [create a volume for `/etc/nginx/dhparam`](https://github.com/jwilder/nginx-proxy/blob/e80fc0b304bcbcf703d86392394c1a5adb823e3c/Dockerfile#L34), so this compose file include it as a named volume instead of letting it be created anyway as an anonymous volume.
+**Note:** **nginx-proxy** Dockerfile [create a volume for `/etc/nginx/dhparam`](https://github.com/nginx-proxy/nginx-proxy/blob/e80fc0b304bcbcf703d86392394c1a5adb823e3c/Dockerfile#L34), so this compose file include it as a named volume instead of letting it be created anyway as an anonymous volume.
 
 ### Three containers example
 
@@ -102,7 +102,7 @@ volumes:
   certs:
 ```
 
-**Note:** don't forget to replace `/path/to/nginx.tmpl` with the actual path to the [`nginx.tmpl`](https://raw.githubusercontent.com/jwilder/nginx-proxy/master/nginx.tmpl) file you downloaded.
+**Note:** don't forget to replace `/path/to/nginx.tmpl` with the actual path to the [`nginx.tmpl`](https://raw.githubusercontent.com/nginx-proxy/nginx-proxy/master/nginx.tmpl) file you downloaded.
 
 ### Other (external) examples
 

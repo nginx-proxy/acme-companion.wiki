@@ -1,6 +1,6 @@
 ## Troubleshooting failing authorizations
 
-The first two things to do in case of failing authorization are to run the **letsencrypt-nginx-proxy-companion** container with the environment variable `DEBUG=true` to enable the more detailed error messages, and to [request test certificates](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME#test-certificates) while troubleshooting the issue.
+The first two things to do in case of failing authorization are to run the **letsencrypt-nginx-proxy-companion** container with the environment variable `DEBUG=true` to enable the more detailed error messages, and to [request test certificates](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Let's-Encrypt-and-ACME#test-certificates) while troubleshooting the issue.
 
 Common causes of of failing authorizations:
 
@@ -44,7 +44,7 @@ Read https://letsencrypt.org/docs/caa/ and test with https://unboundtest.com/
 
 #### the **nginx-proxy**/**nginx**/**docker-gen**/**letsencrypt-nginx-proxy-companion** containers were misconfigured.
 
-Review [basic usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage) or [advanced usage](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage), plus the [nginx-proxy documentation](https://github.com/jwilder/nginx-proxy).
+Review [basic usage](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage) or [advanced usage](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage), plus the [nginx-proxy documentation](https://github.com/nginx-proxy/nginx-proxy).
 
 Pay special attention to the fact that the volumes **MUST** be shared between the different containers.
 
@@ -54,7 +54,7 @@ Both are required. Every domain on `LETSENCRYPT_HOST`**must** be on `VIRTUAL_HOS
 
 #### you are using an outdated version of either **letsencrypt-nginx-proxy-companion** or the nginx.tmpl file (if running a 3 containers setup)
 
-Pull `jrcs/letsencrypt-nginx-proxy-companion:latest` again and get the latest [latest nginx.tmpl](https://raw.githubusercontent.com/jwilder/nginx-proxy/master/nginx.tmpl).
+Pull `jrcs/letsencrypt-nginx-proxy-companion:latest` again and get the latest [latest nginx.tmpl](https://raw.githubusercontent.com/nginx-proxy/nginx-proxy/master/nginx.tmpl).
 
 
 ***
@@ -71,4 +71,4 @@ you@localcomputer$ curl -6 http://yourdomain.tld/.well-known/acme-challenge/hell
 Hello world!
 ```
 
-If you have issues with the [advanced setup](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage), fallback to the [basic setup](https://github.com/JrCs/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage). The advanced setup is not meant to be obligatory.
+If you have issues with the [advanced setup](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage), fallback to the [basic setup](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage). The advanced setup is not meant to be obligatory.

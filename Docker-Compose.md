@@ -1,12 +1,12 @@
 ## Usage with Docker Compose
 
-As stated by its repository, [Docker Compose](https://github.com/docker/compose) is a tool for defining and running multi-container Docker applications using a single _Compose file_. This Wiki page is not meant to be a definitive reference on how to run **nginx-proxy** and **letsencrypt-nginx-proxy-companion** with Docker Compose, as the number of possible setups is quite extensive and they can't be all covered.
+As stated by its repository, [Docker Compose](https://github.com/docker/compose) is a tool for defining and running multi-container Docker applications using a single _Compose file_. This Wiki page is not meant to be a definitive reference on how to run **nginx-proxy** and **acme-companion** with Docker Compose, as the number of possible setups is quite extensive and they can't be all covered.
 
 ### Before your start
 
-Be sure to be familiar with both the [basic](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Basic-usage) and [avanced](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Advanced-usage) non compose setups, and Docker Compose usage.
+Be sure to be familiar with both the [basic](https://github.com/nginx-proxy/acme-companion/wiki/Basic-usage) and [avanced](https://github.com/nginx-proxy/acme-companion/wiki/Advanced-usage) non compose setups, and Docker Compose usage.
 
-Please read [getting container IDs](https://github.com/nginx-proxy/docker-letsencrypt-nginx-proxy-companion/wiki/Getting-containers-IDs) and be aware that the `--volumes-from method` is **only** available on compose file version 2.
+Please read [getting container IDs](https://github.com/nginx-proxy/acme-companion/wiki/Getting-containers-IDs) and be aware that the `--volumes-from method` is **only** available on compose file version 2.
 
 The following examples are minimal, clean starting points using compose file version 2. Again they are not intended as a definitive reference.
 
@@ -19,7 +19,7 @@ version: '2'
 
 services:
   nginx-proxy:
-    image: jwilder/nginx-proxy
+    image: nginxproxy/nginx-proxy
     container_name: nginx-proxy
     ports:
       - "80:80"
@@ -33,13 +33,14 @@ services:
       - /var/run/docker.sock:/tmp/docker.sock:ro
     network_mode: bridge
 
-  letsencrypt:
-    image: jrcs/letsencrypt-nginx-proxy-companion
-    container_name: nginx-proxy-le
+  acme-companion:
+    image: nginxproxy/acme-companion
+    container_name: nginx-proxy-acme
     volumes_from:
       - nginx-proxy
     volumes:
       - certs:/etc/nginx/certs:rw
+      - acme:/etc/acme.sh
       - /var/run/docker.sock:/var/run/docker.sock:ro
     network_mode: bridge
 
@@ -49,6 +50,7 @@ volumes:
   html:
   dhparam:
   certs:
+  acme:
 ```
 
 **Note:** **nginx-proxy** Dockerfile [create a volume for `/etc/nginx/dhparam`](https://github.com/nginx-proxy/nginx-proxy/blob/e80fc0b304bcbcf703d86392394c1a5adb823e3c/Dockerfile#L34), so this compose file include it as a named volume instead of letting it be created anyway as an anonymous volume.
@@ -85,13 +87,14 @@ services:
       - "com.github.jrcs.letsencrypt_nginx_proxy_companion.docker_gen"
     network_mode: bridge
 
-  letsencrypt:
-    image: jrcs/letsencrypt-nginx-proxy-companion
-    container_name: nginx-proxy-le
+  acme-companion:
+    image: nginxproxy/acme-companion
+    container_name: nginx-proxy-acme
     volumes_from:
       - nginx-proxy
     volumes:
       - certs:/etc/nginx/certs:rw
+      - acme:/etc/acme.sh
       - /var/run/docker.sock:/var/run/docker.sock:ro
     network_mode: bridge
 
@@ -100,11 +103,14 @@ volumes:
   vhost:
   html:
   certs:
+  acme:
 ```
 
-**Note:** don't forget to replace `/path/to/nginx.tmpl` with the actual path to the [`nginx.tmpl`](https://raw.githubusercontent.com/nginx-proxy/nginx-proxy/master/nginx.tmpl) file you downloaded.
+**Note:** don't forget to replace `/path/to/nginx.tmpl` with the actual path to the [`nginx.tmpl`](https://raw.githubusercontent.com/nginx-proxy/nginx-proxy/main/nginx.tmpl) file you downloaded.
 
 ### Other (external) examples
+
+**Warning:** some of those examples might be outdated and not working properly with version >= `2.0` of this project.
 
 If you want other examples how to use this container with Docker Compose, look at:
 
